@@ -72,6 +72,11 @@ body{display:flex;min-height:100vh}
   cursor:pointer;border-radius:2px;font-family:inherit;color:var(--ink2);transition:.15s;white-space:nowrap}
 .btn:hover{border-color:var(--gold);color:var(--ink)}
 .btn.on{background:var(--zhu);border-color:var(--zhu);color:#fff}
+.btn.icon{padding:5px 9px;font-size:13px;line-height:1;color:var(--muted)}
+.btn.icon:hover{color:var(--zhu)}
+.btn.danger{color:#a35050}
+.btn.danger:hover{border-color:rgba(184,64,64,.45);color:#b03a3a;background:rgba(184,64,64,.06)}
+.tb-sep{width:1px;height:15px;background:var(--line);flex:0 0 auto;margin:0 3px}
 .hint{font-size:11.5px;color:var(--ink2);margin-left:auto;font-variant-numeric:tabular-nums;
   padding:3px 10px;border-radius:11px;background:rgba(107,86,160,.07);white-space:nowrap}
 
@@ -230,6 +235,8 @@ body.single .wrap{flex:1;max-width:none;padding:0;display:flex;
     gap:4px;padding-bottom:2px;scrollbar-width:none}
   .tools::-webkit-scrollbar{display:none}
   .tools .btn{padding:3px 8px;font-size:11px;flex:0 0 auto;white-space:nowrap}
+  .tools .btn.icon{padding:3px 7px;font-size:12px}
+  .tb-sep{display:none}
   .anchors{gap:3px}
   .anchor{font-size:10px;padding:2px 7px}
 
@@ -540,14 +547,17 @@ body.printing .mod-hd:first-child{break-before:auto}
       </div>
       <span class="hint" id="hint"></span>
       <div class="tools">
-        <button class="btn" id="homeBtn" title="返回首页">⌂</button>
-        <button class="btn" id="shareBtn" title="生成进度链接，可在另一台设备打开">分享进度</button>
+        <button class="btn icon" id="homeBtn" title="返回首页">⌂</button>
+        <span class="tb-sep"></span>
+        <button class="btn" id="shareBtn" title="生成进度链接，可在另一台设备打开">分享</button>
         <button class="btn" id="reportBtn" title="查看个人学习报告">报告</button>
         <button class="btn" id="shuffleBtn" title="打乱做题顺序（每次开启重新洗牌）">随机</button>
-        <button class="btn" id="toggleAll" title="全部展开答案">显示答案</button>
-        <button class="btn" id="modeBtn" title="切换列表 / 刷题">列表模式</button>
+        <span class="tb-sep"></span>
+        <button class="btn" id="toggleAll" title="全部展开答案">答案</button>
+        <button class="btn" id="modeBtn" title="切换列表 / 刷题">列表</button>
+        <span class="tb-sep"></span>
         <button class="btn" id="printBtn" title="打印或另存为 PDF">打印</button>
-        <button class="btn" id="reset" title="清空本机作答记录">清空</button>
+        <button class="btn danger" id="reset" title="清空本机作答记录">清空</button>
       </div>
     </div>
     <div class="top-row sub">
@@ -1202,7 +1212,7 @@ document.getElementById("typeSeg").querySelectorAll("button").forEach(b=>{
 });
 document.getElementById("toggleAll").onclick = ()=>{
   showAll = !showAll;
-  document.getElementById("toggleAll").textContent = showAll ? "收起答案" : "显示答案";
+  document.getElementById("toggleAll").textContent = showAll ? "收起" : "答案";
   document.getElementById("toggleAll").classList.toggle("on", showAll);
   render();
 };
@@ -1217,7 +1227,7 @@ document.getElementById("shuffleBtn").onclick = ()=>{
 };
 document.getElementById("modeBtn").onclick = ()=>{
   mode = (mode === "single") ? "list" : "single";
-  document.getElementById("modeBtn").textContent = (mode === "single") ? "列表模式" : "刷题模式";
+  document.getElementById("modeBtn").textContent = (mode === "single") ? "列表" : "刷题";
   render();
   window.scrollTo({top:0});
 };
