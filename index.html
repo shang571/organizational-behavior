@@ -371,22 +371,24 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
 
 .home{position:fixed;inset:0;z-index:60;background:var(--paper);
   align-items:center;justify-content:center;padding:32px 22px;overflow-y:auto}
-.home-in{width:100%;max-width:760px}
+.home-in{width:100%;max-width:900px}
 .home-k{font-size:11px;letter-spacing:.3em;color:var(--zhu);text-align:center;margin-bottom:14px}
 .home h1{font-family:"Songti SC",serif;font-size:30px;font-weight:600;text-align:center;
   letter-spacing:.04em;margin-bottom:34px;color:var(--ink)}
-.home-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.home-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .hcard{background:var(--paper2);border:1px solid var(--line);border-radius:4px;
-  padding:34px 28px 26px;min-height:186px;text-align:left;cursor:pointer;font-family:inherit;
+  padding:34px 30px 26px;min-height:206px;text-align:left;cursor:pointer;font-family:inherit;
   transition:.22s;position:relative;display:flex;flex-direction:column}
 .hcard:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(107,86,160,.17);
   border-color:var(--gold)}
 .hcard:active{transform:translateY(-1px)}
-.hcard-n{font-family:Georgia,serif;font-size:11px;color:var(--gold);letter-spacing:.22em}
-.hcard h2{font-family:"Songti SC",serif;font-size:25px;font-weight:600;margin:12px 0 9px;
+.hcard-n{font-family:Georgia,serif;font-size:13px;font-weight:600;color:#a8843f;
+  letter-spacing:.18em}
+.hcard:hover .hcard-n{color:var(--zhu)}
+.hcard h2{font-family:"Songti SC",serif;font-size:27px;font-weight:600;margin:13px 0 10px;
   color:var(--ink);letter-spacing:.03em}
-.hcard p{font-size:12.5px;color:var(--muted);line-height:1.85;margin-bottom:20px;flex:1}
-.hcard-go{font-size:12.5px;color:var(--zhu);letter-spacing:.05em}
+.hcard p{font-size:13.5px;color:var(--muted);line-height:1.85;margin-bottom:22px;flex:1}
+.hcard-go{font-size:13px;color:var(--zhu);letter-spacing:.05em}
 .home-ft{margin-top:26px;text-align:center;font-size:11px;color:var(--muted);opacity:.8}
 
 .know{position:fixed;inset:0;z-index:60;background:var(--paper);
@@ -414,11 +416,15 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
 .kunit:first-of-type{margin-top:6px}
 
 .kcard{background:var(--paper2);border:1px solid var(--line2);border-radius:3px;
-  margin-bottom:10px;overflow:hidden;transition:.15s}
+  margin-bottom:6px;overflow:hidden;transition:.18s;position:relative}
 .kcard:hover{border-color:var(--line)}
-.kcard-hd{display:flex;align-items:center;gap:9px;padding:14px 15px;cursor:pointer;
+.kcard.open{border-color:rgba(161,132,201,.5);box-shadow:0 3px 14px rgba(107,86,160,.09)}
+.kcard.open::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--zhu)}
+.kcard-hd{display:flex;align-items:center;gap:8px;padding:11px 14px 11px 15px;cursor:pointer;
   user-select:none}
-.kcard-hd h3{font-size:16px;font-weight:600;color:var(--ink);flex:1;line-height:1.55}
+.kcard-hd h3{font-size:15.5px;font-weight:600;color:var(--ink);flex:1;line-height:1.5}
+.kcard.open .kcard-hd h3{color:var(--zhu)}
 .ktag{flex:0 0 auto;font-size:10.5px;padding:1px 6px;border-radius:2px;letter-spacing:.04em;
   background:rgba(107,86,160,.12);color:var(--zhu)}
 .ktag.q{background:rgba(161,132,201,.16);color:var(--ink2)}
@@ -426,11 +432,12 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
 .ktag.e{background:rgba(184,64,64,.13);color:#b03a3a}
 .karrow{flex:0 0 auto;font-size:10px;color:var(--muted);transition:.2s}
 .kcard.open .karrow{transform:rotate(90deg)}
-.kcard-bd{display:none;padding:0 15px 16px;font-size:15px;line-height:2;color:var(--ink2)}
+.kcard-bd{display:none;padding:0 15px 13px;font-size:14.5px;line-height:1.86;color:var(--ink2)}
 .kcard.open .kcard-bd{display:block}
-.kcard-bd p{margin-bottom:7px}
+.kcard-bd p{margin-bottom:9px}
+.kcard-bd p:last-child{margin-bottom:0}
 .kcard-bd ul{margin:0}
-.kcard-bd li{margin-left:15px;margin-bottom:5px;list-style:disc}
+.kcard-bd li{margin-left:15px;margin-bottom:4px;list-style:disc}
 .kcard-go{margin-top:13px;font-size:13px;color:var(--zhu);background:none;border:none;
   cursor:pointer;font-family:inherit;padding:0;letter-spacing:.02em}
 .kcard-go:hover{text-decoration:underline}
@@ -442,9 +449,9 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
   .hcard h2{font-size:21px;margin:8px 0 7px}
   .know-top{padding:9px 12px;gap:9px}
   .know-body{padding:16px 12px 80px}
-  .kcard-hd{padding:11px 12px;gap:7px}
+  .kcard-hd{padding:10px 11px 10px 12px;gap:7px}
   .kcard-hd h3{font-size:15px}
-  .kcard-bd{padding:0 12px 14px;font-size:14.5px}
+  .kcard-bd{padding:0 12px 12px;font-size:14px;line-height:1.8}
 }
 
 /* ── 打印 / 导出 PDF ── */
@@ -481,13 +488,13 @@ body.printing .mod-hd:first-child{break-before:auto}
       <button class="hcard" data-go="quiz">
         <span class="hcard-n">01</span>
         <h2>刷题练习</h2>
-        <p>810 道题 · 即时判分 · 错题本 · 学习报告</p>
+        <p id="quizDesc">810 道题 · 即时判分 · 错题本 · 学习报告</p>
         <span class="hcard-go">开始刷题 →</span>
       </button>
       <button class="hcard" data-go="know">
         <span class="hcard-n">02</span>
         <h2>知识点复习</h2>
-        <p>11 个模块 · 207 个知识点 · 提纲与考点</p>
+        <p id="knowDesc">12 个模块 · 258 个知识点 · 重点与讲义</p>
         <span class="hcard-go">开始复习 →</span>
       </button>
     </div>
@@ -1326,6 +1333,11 @@ if(profile && profile.name){
 }
 render();
 setSyncState();
+{
+  const kTotal = KNOWLEDGE.reduce((s, m)=>s + m.units.reduce((a, u)=>a + u.kps.length, 0), 0);
+  const kd = document.getElementById("knowDesc");
+  if(kd) kd.textContent = `${KNOWLEDGE.length} 个模块 · ${kTotal} 个知识点 · 重点与讲义`;
+}
 setView("home");
 if(importedCount) setTimeout(()=>toast(`已从链接导入 ${importedCount} 道题的记录`), 800);
 </script>
