@@ -379,7 +379,7 @@ body.single .wrap{flex:1;max-width:none;padding:0;display:flex;
 /* ── 首页 / 知识点 ── */
 .home,.know{display:none}
 body[data-view="home"] .home{display:flex}
-body[data-view="know"] .know{display:block}
+body[data-view="know"] .know{display:flex}
 body[data-view="home"] .top,body[data-view="home"] .side,body[data-view="home"] .main,
 body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] .main{
   display:none!important}
@@ -407,25 +407,49 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
 .home-ft{margin-top:26px;text-align:center;font-size:11px;color:var(--muted);opacity:.8}
 
 .know{position:fixed;inset:0;z-index:60;background:var(--paper);
-  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-.know-top{position:sticky;top:0;z-index:12;padding:11px 18px;border-bottom:1px solid var(--line);
-  background:rgba(245,240,252,.95);backdrop-filter:blur(12px);
+  flex-direction:column;overflow:hidden}
+.know-top{flex:0 0 auto;padding:10px 16px;border-bottom:1px solid var(--line2);
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  box-shadow:0 1px 3px rgba(31,26,41,.035);
   display:flex;align-items:center;gap:12px}
 .know-back{flex:0 0 auto;font-size:12px;padding:5px 12px;border:1px solid var(--line);
   background:var(--paper2);border-radius:3px;cursor:pointer;font-family:inherit;
   color:var(--ink2);transition:.15s}
 .know-back:hover{border-color:var(--gold);color:var(--zhu)}
-.know-mods{display:flex;gap:5px;overflow-x:auto;flex:1 1 0;min-width:0;
-  scrollbar-width:none;padding:1px 0}
-.know-mods::-webkit-scrollbar{display:none}
+.know-mods{display:none}
 .km{flex:0 0 auto;font-size:12.5px;padding:4px 11px;border-radius:11px;cursor:pointer;
   color:var(--ink2);white-space:nowrap;transition:.15s;border:1px solid transparent}
 .km:hover{background:rgba(107,86,160,.09);color:var(--zhu)}
 .km.on{background:var(--zhu);color:#fff}
+.know-search{flex:1 1 auto;max-width:420px;position:relative}
+.know-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  color:var(--muted);pointer-events:none}
+.know-search input{width:100%;padding:7px 12px 7px 31px;font-size:13px;font-family:inherit;
+  border:1px solid var(--line);border-radius:16px;background:var(--paper);
+  color:var(--ink);outline:none;transition:.18s}
+.know-search input:focus{background:var(--paper2);border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(107,86,160,.07)}
+.know-search input::placeholder{color:var(--muted)}
+.know-stat{flex:0 0 auto;font-size:11.5px;color:var(--muted);
+  font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
 
-.know-body{padding:22px 18px 90px;width:100%;max-width:1020px;margin:0 auto}
+/* 左侧目录 */
+.know-wrap{flex:1;display:flex;min-height:0}
+.know-side{flex:0 0 208px;width:208px;overflow-y:auto;padding:12px 0 30px;
+  border-right:1px solid var(--line2);background:rgba(255,255,255,.55)}
+.ks-mod{padding:9px 16px;font-size:13px;color:var(--ink2);cursor:pointer;
+  display:flex;align-items:center;gap:7px;border-left:2px solid transparent;transition:.13s}
+.ks-mod:hover{background:rgba(107,86,160,.06);color:var(--ink)}
+.ks-mod.on{border-left-color:var(--zhu);color:var(--zhu);background:rgba(107,86,160,.08);
+  font-weight:600}
+.ks-mod .c{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:400}
+.ks-mod.on .c{color:var(--zhu);opacity:.75}
+.ks-sep{height:1px;background:var(--line2);margin:8px 16px}
+
+/* 主区 */
+.know-main{flex:1;min-width:0;overflow-y:auto;padding:20px 26px 90px}
 .know-hint{font-size:12.5px;color:var(--muted);margin-bottom:6px}
-.know-top-in{width:100%;max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.know-hit{background:#f5e6a8;color:#5a4a1e;border-radius:2px;padding:0 1px}
 .kunit{font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin:24px 0 10px;
   padding-left:9px;border-left:2px solid var(--gold)}
 .kunit:first-of-type{margin-top:6px}
@@ -445,6 +469,8 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
 .ktag.q{background:rgba(161,132,201,.16);color:var(--ink2)}
 .ktag.l{background:rgba(74,122,95,.14);color:#3f6b52}
 .ktag.e{background:rgba(184,64,64,.13);color:#b03a3a}
+.kmod{flex:0 0 auto;font-size:10px;color:var(--muted);background:rgba(107,86,160,.07);
+  padding:1px 6px;border-radius:2px;white-space:nowrap;letter-spacing:.02em}
 .karrow{flex:0 0 auto;font-size:10px;color:var(--muted);transition:.2s}
 .kcard.open .karrow{transform:rotate(90deg)}
 .kcard-bd{display:none;padding:0 15px 13px;font-size:14.5px;line-height:1.86;color:var(--ink2)}
@@ -462,8 +488,14 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
   .home-cards{grid-template-columns:1fr;gap:12px}
   .hcard{padding:22px 20px 18px}
   .hcard h2{font-size:21px;margin:8px 0 7px}
-  .know-top{padding:9px 12px;gap:9px}
-  .know-body{padding:16px 12px 80px}
+  .know-top{padding:9px 12px;gap:8px;flex-wrap:wrap}
+  .know-mods{display:flex;gap:5px;overflow-x:auto;flex:1 1 100%;order:3;
+    scrollbar-width:none;padding:1px 0;margin-top:2px}
+  .know-mods::-webkit-scrollbar{display:none}
+  .know-side{display:none}
+  .know-search{max-width:none;flex:1 1 auto}
+  .know-stat{display:none}
+  .know-main{padding:16px 12px 80px}
   .kcard-hd{padding:10px 11px 10px 12px;gap:7px}
   .kcard-hd h3{font-size:15px}
   .kcard-bd{padding:0 12px 12px;font-size:14px;line-height:1.8}
@@ -522,8 +554,16 @@ body.printing .mod-hd:first-child{break-before:auto}
   <div class="know-top">
     <button class="know-back" id="knowBack">← 返回</button>
     <div class="know-mods" id="knowMods"></div>
+    <div class="know-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="knowQ" placeholder="搜索知识点…" autocomplete="off">
+    </div>
+    <span class="know-stat" id="knowStat"></span>
   </div>
-  <div class="know-body" id="knowBody"></div>
+  <div class="know-wrap">
+    <aside class="know-side" id="knowSide"></aside>
+    <div class="know-main" id="knowBody"></div>
+  </div>
 </div>
 <aside class="side">
   <div class="side-hd">
@@ -630,6 +670,7 @@ let curMod = "all", curType = "all", kw = "", showAll = false;
 let curKp = "";
 let view = "quiz";
 let knowMod = 0;
+let knowKw = "";
 let done = {};
 let curIdx = 0;
 let mode = "single";   // single | list
@@ -1068,50 +1109,95 @@ function setView(v){
   window.scrollTo({top:0});
 }
 
+function knowEsc(t){ return String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function knowHl(t){
+  t = knowEsc(t);
+  if(!knowKw) return t;
+  const safe = knowKw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  try{ return t.replace(new RegExp(safe, "gi"), s => `<mark class="know-hit">${s}</mark>`); }
+  catch(e){ return t; }
+}
+
+function kcardHtml(m, mi, u, ui, k, ki, showMod){
+  const isSyll = k.src === "syllabus";
+  let body = "";
+  if(k.body && k.body.length){
+    body = k.body.map(p => `<p>${knowHl(p)}</p>`).join("");
+  } else if(k.points && k.points.length){
+    body = "<ul>" + k.points.map(p => `<li>${knowHl(p)}</li>`).join("") + "</ul>";
+  } else {
+    body = "<p>暂无要点，可直接做题体会。</p>";
+  }
+  const go = k.count
+    ? `<button class="kcard-go" data-m="${mi}" data-u="${ui}" data-k="${ki}">做这 ${k.count} 道题 →</button>`
+    : "";
+  const TMAP = {syllabus:["提纲",""], manual:["精讲","q"], lecture:["讲义","l"], exam:["重点","e"], quiz:["考点","q"]};
+  const t = TMAP[k.src] || ["考点","q"];
+  const modTag = showMod ? `<span class="kmod">${m.name}</span>` : "";
+  return `<div class="kcard">
+    <div class="kcard-hd">
+      <span class="ktag ${t[1]}">${t[0]}</span>${modTag}
+      <h3>${knowHl(k.name)}</h3><span class="karrow">▶</span>
+    </div>
+    <div class="kcard-bd">${body}${go}</div>
+  </div>`;
+}
+
 function renderKnow(){
-  const bar = document.getElementById("knowMods");
-  bar.innerHTML = KNOWLEDGE.map((m, i)=>
-    `<span class="km ${i === knowMod ? "on" : ""}" data-i="${i}">${m.name}</span>`).join("");
-  bar.querySelectorAll(".km").forEach(el=>{
+  /* 左侧目录 */
+  const side = document.getElementById("knowSide");
+  side.innerHTML = KNOWLEDGE.map((m, i)=>{
+    const n = m.units.reduce((s, u)=>s + u.kps.length, 0);
+    return `<div class="ks-mod ${i === knowMod && !knowKw ? "on" : ""}" data-i="${i}">
+      <span>${m.name}</span><span class="c">${n}</span></div>`;
+  }).join("");
+  side.querySelectorAll(".ks-mod").forEach(el=>{
     el.onclick = ()=>{
-      knowMod = +el.dataset.i;
+      knowMod = +el.dataset.i; knowKw = "";
+      document.getElementById("knowQ").value = "";
       renderKnow();
-      document.querySelector(".know").scrollTop = 0;
+      document.getElementById("knowBody").scrollTop = 0;
     };
   });
 
-  const m = KNOWLEDGE[knowMod];
-  const total = m.units.reduce((s, u)=>s + u.kps.length, 0);
-  let h = `<div class="know-hint">${m.name} · ${m.units.length} 个单元 · ${total} 个知识点</div>`;
-
-  m.units.forEach((u, ui)=>{
-    h += `<div class="kunit">${u.name}</div>`;
-    u.kps.forEach((k, ki)=>{
-      const isSyll = k.src === "syllabus";
-      let body = "";
-      if(k.body && k.body.length){
-        body = k.body.map(p=>`<p>${p}</p>`).join("");
-      } else if(k.points && k.points.length){
-        body = "<ul>" + k.points.map(p=>`<li>${p}</li>`).join("") + "</ul>";
-      } else {
-        body = "<p>暂无要点，可直接做题体会。</p>";
-      }
-      const go = k.count
-        ? `<button class="kcard-go" data-u="${ui}" data-k="${ki}">做这 ${k.count} 道题 →</button>`
-        : "";
-      const TMAP = {syllabus: ["提纲", ""], manual: ["精讲", "q"], lecture: ["讲义", "l"], exam: ["重点", "e"], quiz: ["考点", "q"]};
-      const [tag, tcls] = TMAP[k.src] || ["考点", "q"];
-      h += `<div class="kcard">
-        <div class="kcard-hd">
-          <span class="ktag ${tcls}">${tag}</span>
-          <h3>${k.name}</h3><span class="karrow">▶</span>
-        </div>
-        <div class="kcard-bd">${body}${go}</div>
-      </div>`;
-    });
+  /* 窄屏胶囊 */
+  const bar = document.getElementById("knowMods");
+  bar.innerHTML = KNOWLEDGE.map((m, i)=>
+    `<span class="km ${i === knowMod && !knowKw ? "on" : ""}" data-i="${i}">${m.name}</span>`).join("");
+  bar.querySelectorAll(".km").forEach(el=>{
+    el.onclick = ()=>{
+      knowMod = +el.dataset.i; knowKw = "";
+      document.getElementById("knowQ").value = "";
+      renderKnow();
+      document.getElementById("knowBody").scrollTop = 0;
+    };
   });
 
   const box = document.getElementById("knowBody");
+  let h = "", cnt = 0;
+
+  if(knowKw){
+    const hits = [];
+    const K = knowKw.toLowerCase();
+    KNOWLEDGE.forEach((m, mi)=>m.units.forEach((u, ui)=>u.kps.forEach((k, ki)=>{
+      const txt = (k.name + " " + (k.body || []).join(" ") + " " + (k.points || []).join(" ")).toLowerCase();
+      if(txt.includes(K)) hits.push({m, mi, u, ui, k, ki});
+    })));
+    cnt = hits.length;
+    h = `<div class="know-hint">「${knowEsc(knowKw)}」找到 ${cnt} 个知识点</div>`;
+    hits.forEach(x=>{ h += kcardHtml(x.m, x.mi, x.u, x.ui, x.k, x.ki, true); });
+    if(!cnt) h += `<div class="know-hint" style="margin-top:18px">没找到相关知识点，换个词试试</div>`;
+  } else {
+    const m = KNOWLEDGE[knowMod];
+    const total = m.units.reduce((s, u)=>s + u.kps.length, 0);
+    cnt = total;
+    h = `<div class="know-hint">${m.name} · ${m.units.length} 个单元 · ${total} 个知识点</div>`;
+    m.units.forEach((u, ui)=>{
+      h += `<div class="kunit">${u.name}</div>`;
+      u.kps.forEach((k, ki)=>{ h += kcardHtml(m, knowMod, u, ui, k, ki, false); });
+    });
+  }
+
   box.innerHTML = h;
   box.querySelectorAll(".kcard-hd").forEach(hd=>{
     hd.onclick = ()=> hd.parentElement.classList.toggle("open");
@@ -1119,8 +1205,9 @@ function renderKnow(){
   box.querySelectorAll(".kcard-go").forEach(btn=>{
     btn.onclick = e=>{
       e.stopPropagation();
-      const kp = KNOWLEDGE[knowMod].units[+btn.dataset.u].kps[+btn.dataset.k];
-      curMod = KNOWLEDGE[knowMod].name;
+      const mi = +btn.dataset.m, ui = +btn.dataset.u, ki = +btn.dataset.k;
+      const kp = KNOWLEDGE[mi].units[ui].kps[ki];
+      curMod = KNOWLEDGE[mi].name;
       curKp = kp.name;
       curType = "all"; kw = ""; curIdx = 0;
       document.getElementById("q").value = "";
@@ -1128,7 +1215,9 @@ function renderKnow(){
     };
   });
   const first = box.querySelector(".kcard");
-  if(first) first.classList.add("open");
+  if(first && !knowKw) first.classList.add("open");
+  const st = document.getElementById("knowStat");
+  if(st) st.textContent = knowKw ? `${cnt} 条结果` : `${cnt} 个知识点`;
 }
 
 function buildReport(){
@@ -1317,6 +1406,21 @@ addEventListener("resize", placeTools);
 /* 视图切换 */
 document.getElementById("homeBtn").onclick = ()=> setView("home");
 document.getElementById("knowBack").onclick = ()=> setView("home");
+{
+  const kq = document.getElementById("knowQ");
+  if(kq){
+    let tmr = null;
+    kq.oninput = ()=>{
+      clearTimeout(tmr);
+      tmr = setTimeout(()=>{
+        knowKw = kq.value.trim();
+        renderKnow();
+        document.getElementById("knowBody").scrollTop = 0;
+      }, 160);
+    };
+    kq.onkeydown = e=>{ if(e.key === "Escape"){ kq.value = ""; knowKw = ""; renderKnow(); } };
+  }
+}
 document.querySelectorAll(".hcard").forEach(c=>{
   c.onclick = ()=> setView(c.dataset.go);
 });
