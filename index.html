@@ -11,12 +11,66 @@
   --muted:#877d9c; --line:#e0d7ee; --line2:#f0eaf8;
   --zhu:#6b56a0; --zhu-l:#8f7bc4; --qing:#5c6c99; --gold:#a184c9;
   --ok:#4a7a5f; --no:#a34a6c;
+  --bg1:#f7f3fc; --bg2:#f1ebfa; --side1:#f2ecfa; --side2:#ece5f7;
+  --shadow:rgba(107,86,160,.07); --shadow-s:rgba(31,26,41,.035);
+  --radius:3px;
+  --ff:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --ff-h:"Songti SC","SimSun","STSong",serif;
+}
+
+/* ── 配色主题 ── */
+html[data-font="song"]{
+  --ff:"Songti SC","SimSun","STSong","Noto Serif SC",serif;
+  --ff-h:"Songti SC","SimSun","STSong",serif;
+}
+html[data-font="kai"]{
+  --ff:"Kaiti SC","KaiTi","STKaiti","楷体","KaiTi_GB2312",serif;
+  --ff-h:"Kaiti SC","KaiTi","STKaiti",serif;
+}
+html[data-font="fang"]{
+  --ff:"FangSong","STFangsong","仿宋","FangSong_GB2312",serif;
+  --ff-h:"FangSong","STFangsong","仿宋",serif;
+}
+html[data-font="hei"]{
+  --ff:-apple-system,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --ff-h:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;
+}
+html[data-theme="green"]{
+  --paper:#eff5f2; --paper2:#ffffff; --ink:#182420; --ink2:#41564e;
+  --muted:#7b8f87; --line:#d6e4dd; --line2:#e9f1ed;
+  --zhu:#2d6a53; --zhu-l:#4b8d73; --qing:#3f5a6b; --gold:#ab8a49;
+  --bg1:#f3f8f5; --bg2:#e8f1ec; --side1:#eef5f1; --side2:#e5efe9;
+  --shadow:rgba(45,106,83,.08); --shadow-s:rgba(20,40,32,.04);
+}
+html[data-theme="amber"]{
+  --paper:#f8f2e9; --paper2:#fffdf8; --ink:#2a2118; --ink2:#5a4a37;
+  --muted:#9a8873; --line:#e8dcc8; --line2:#f4ebdc;
+  --zhu:#9a6a2f; --zhu-l:#bb8b4d; --qing:#6b5b45; --gold:#c39a55;
+  --bg1:#fbf6ee; --bg2:#f4ecdf; --side1:#f8f1e5; --side2:#f1e8d9;
+  --shadow:rgba(154,106,47,.09); --shadow-s:rgba(42,33,24,.04);
+}
+html[data-theme="indigo"]{
+  --paper:#eef1f8; --paper2:#ffffff; --ink:#161c2e; --ink2:#3f4964;
+  --muted:#78829e; --line:#d8dfee; --line2:#e9eef8;
+  --zhu:#3b4d84; --zhu-l:#5a6da8; --qing:#2f5b7a; --gold:#96894f;
+  --bg1:#f2f5fb; --bg2:#e8edf7; --side1:#edf1f9; --side2:#e4eaf5;
+  --shadow:rgba(59,77,132,.08); --shadow-s:rgba(22,28,46,.04);
+}
+html[data-theme="dark"]{
+  --paper:#191621; --paper2:#221e2c; --ink:#ebe6f3; --ink2:#bdb5cc;
+  --muted:#8b83a0; --line:#352e45; --line2:#2a2436;
+  --zhu:#a78ce4; --zhu-l:#c0adf0; --qing:#93a7d0; --gold:#c9a86b;
+  --ok:#6aa87f; --no:#d97a9b;
+  --bg1:#141119; --bg2:#1a1622; --side1:#1d1927; --side2:#171320;
+  --shadow:rgba(0,0,0,.35); --shadow-s:rgba(0,0,0,.25);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+input,button,textarea,select{font-family:inherit}
 html,body{color:var(--ink);
-  font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:var(--ff);
   font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
-  background:linear-gradient(180deg,#f7f3fc 0%,#f1ebfa 100%);
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+  transition:background .3s,color .3s}
   background-attachment:fixed}
 body{display:flex;min-height:100vh}
 
@@ -24,10 +78,10 @@ body{display:flex;min-height:100vh}
 .side{width:254px;flex:0 0 254px;border-right:1px solid var(--line);
   box-shadow:2px 0 16px rgba(107,86,160,.045);
   height:100vh;position:sticky;top:0;display:flex;flex-direction:column;
-  background:linear-gradient(180deg,#f2ecfa 0%,#ece5f7 100%);
+  background:linear-gradient(180deg,var(--side1) 0%,var(--side2) 100%);
   backdrop-filter:blur(6px)}
 .side-hd{padding:20px 22px 15px;border-bottom:1px solid var(--line2)}
-.side-hd h1{font-family:"Songti SC","SimSun",serif;font-size:19px;font-weight:600;letter-spacing:.06em}
+.side-hd h1{font-family:var(--ff-h);font-size:19px;font-weight:600;letter-spacing:.06em}
 .side-hd .sub{font-size:11.5px;color:var(--muted);letter-spacing:.12em;margin-top:5px}
 .side-nav{overflow-y:auto;flex:1;padding:8px 0 30px}
 .nav-it{padding:7px 20px;font-size:13.5px;color:var(--ink2);cursor:pointer;
@@ -140,7 +194,7 @@ body.single .wrap{flex:1;max-width:none;padding:0;display:flex;
   background:linear-gradient(180deg,var(--zhu),var(--gold) 70%,rgba(161,132,201,0))}
 .mod-hd .idx{font-family:Georgia,serif;font-size:11px;color:var(--zhu);letter-spacing:.12em;
   border:1px solid var(--line);padding:1px 6px;border-radius:1px;background:rgba(255,255,255,.6)}
-.mod-hd h2{font-family:"Songti SC","SimSun",serif;font-size:23px;font-weight:600;letter-spacing:.04em}
+.mod-hd h2{font-family:var(--ff-h);font-size:23px;font-weight:600;letter-spacing:.04em}
 .mod-hd .meta{font-size:12px;color:var(--muted);margin-left:auto;margin-right:6px}
 
 .unit-hd{margin:24px 0 10px;display:flex;align-items:center;gap:9px}
@@ -149,7 +203,7 @@ body.single .wrap{flex:1;max-width:none;padding:0;display:flex;
 .unit-hd .cnt{font-size:11px;color:var(--muted)}
 
 .kp-hd{margin:14px 0 6px;font-size:12.5px;color:#5a6b94;
-  font-family:"Songti SC",serif;letter-spacing:.05em}
+  font-family:var(--ff-h);letter-spacing:.05em}
 .kp-hd::before{content:"◆";font-size:7px;margin-right:6px;vertical-align:2px;opacity:.7}
 
 .q{background:var(--paper2);border:1px solid var(--line2);border-left:2px solid #ddd2ee;
@@ -296,7 +350,7 @@ body.single .wrap{flex:1;max-width:none;padding:0;display:flex;
 .wcard{background:var(--paper2);border-radius:4px;padding:38px 40px 30px;width:100%;
   max-width:400px;box-shadow:0 24px 70px rgba(31,26,41,.3);text-align:center}
 .wk{font-size:10.5px;letter-spacing:.3em;color:var(--zhu);margin-bottom:10px}
-.wcard h2{font-family:"Songti SC",serif;font-size:23px;font-weight:600;letter-spacing:.05em;margin-bottom:12px}
+.wcard h2{font-family:var(--ff-h);font-size:23px;font-weight:600;letter-spacing:.05em;margin-bottom:12px}
 .wcard p{font-size:12.5px;color:var(--muted);line-height:1.85;margin-bottom:22px}
 .wcard input{width:100%;padding:11px 14px;border:1px solid var(--line);background:#fff;
   font-size:15px;font-family:inherit;color:var(--ink);outline:none;text-align:center;
@@ -321,7 +375,7 @@ body.single .wrap{flex:1;max-width:none;padding:0;display:flex;
 .rhd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
   padding:26px 32px 18px;border-bottom:1px solid var(--line)}
 .rk{font-size:10.5px;letter-spacing:.3em;color:var(--zhu);margin-bottom:6px}
-.rhd h2{font-family:"Songti SC",serif;font-size:22px;font-weight:600;letter-spacing:.04em}
+.rhd h2{font-family:var(--ff-h);font-size:22px;font-weight:600;letter-spacing:.04em}
 .rhd-r{display:flex;gap:8px;flex-shrink:0}
 .rbody{overflow-y:auto;padding:24px 32px 34px}
 
@@ -388,7 +442,7 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
   align-items:center;justify-content:center;padding:32px 22px;overflow-y:auto}
 .home-in{width:100%;max-width:900px}
 .home-k{font-size:11px;letter-spacing:.3em;color:var(--zhu);text-align:center;margin-bottom:14px}
-.home h1{font-family:"Songti SC",serif;font-size:30px;font-weight:600;text-align:center;
+.home h1{font-family:var(--ff-h);font-size:30px;font-weight:600;text-align:center;
   letter-spacing:.04em;margin-bottom:34px;color:var(--ink)}
 .home-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .hcard{background:var(--paper2);border:1px solid var(--line);border-radius:4px;
@@ -400,7 +454,7 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
 .hcard-n{font-family:Georgia,serif;font-size:13px;font-weight:600;color:#a8843f;
   letter-spacing:.18em}
 .hcard:hover .hcard-n{color:var(--zhu)}
-.hcard h2{font-family:"Songti SC",serif;font-size:27px;font-weight:600;margin:13px 0 10px;
+.hcard h2{font-family:var(--ff-h);font-size:27px;font-weight:600;margin:13px 0 10px;
   color:var(--ink);letter-spacing:.03em}
 .hcard p{font-size:13.5px;color:var(--muted);line-height:1.85;margin-bottom:22px;flex:1}
 .hcard-go{font-size:13px;color:var(--zhu);letter-spacing:.05em}
@@ -462,7 +516,7 @@ body[data-view="know"] .top,body[data-view="know"] .side,body[data-view="know"] 
   background:var(--zhu)}
 .kcard-hd{display:flex;align-items:center;gap:8px;padding:11px 14px 11px 15px;cursor:pointer;
   user-select:none}
-.kcard-hd h3{font-size:15.5px;font-weight:600;color:var(--ink);flex:1;line-height:1.5}
+.kcard-hd h3{font-size:var(--fs-kc);font-weight:600;color:var(--ink);flex:1;line-height:1.5}
 .kcard.open .kcard-hd h3{color:var(--zhu)}
 .ktag{flex:0 0 auto;font-size:10.5px;padding:1px 6px;border-radius:2px;letter-spacing:.04em;
   background:rgba(107,86,160,.12);color:var(--zhu)}
@@ -521,6 +575,68 @@ body.printing .wrap{max-width:none;padding:24px 30px 60px}
 body.printing .ans{display:block}
 body.printing .mod-hd{break-before:page}
 body.printing .mod-hd:first-child{break-before:auto}
+
+
+/* ── 设置抽屉 ── */
+.set-veil{position:fixed;inset:0;background:rgba(20,16,30,.14);
+  opacity:0;pointer-events:none;transition:.22s;z-index:90}
+.set-veil.on{opacity:1;pointer-events:auto}
+.set-panel{position:fixed;top:0;right:0;bottom:0;width:336px;max-width:90vw;
+  background:var(--paper2);border-left:1px solid var(--line);z-index:91;
+  transform:translateX(102%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;box-shadow:-10px 0 44px rgba(20,16,30,.16)}
+.set-panel.on{transform:none}
+.set-hd{padding:22px 22px 16px;border-bottom:1px solid var(--line2);
+  display:flex;align-items:flex-start;justify-content:space-between}
+.set-k{font-size:9.5px;letter-spacing:.3em;color:var(--gold);font-family:Georgia,serif}
+.set-hd h2{font-family:var(--ff-h);font-size:20px;font-weight:600;margin-top:5px;color:var(--ink)}
+.set-x{width:28px;height:28px;border:1px solid var(--line);background:none;border-radius:50%;
+  cursor:pointer;color:var(--muted);font-size:12px;font-family:inherit;transition:.15s;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.set-x:hover{border-color:var(--zhu);color:var(--zhu)}
+.set-body{flex:1;overflow-y:auto;padding:20px 22px 30px}
+.set-sec{margin-bottom:24px}
+.set-lab{font-size:11.5px;color:var(--muted);letter-spacing:.1em;margin-bottom:10px}
+.sw-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;
+  background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer;
+  font-family:inherit;font-size:10.5px;color:var(--ink2);transition:.16s}
+.sw i{width:24px;height:24px;border-radius:50%;display:block;
+  background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%)}
+.sw:hover{border-color:var(--gold)}
+.sw.on{border-color:var(--zhu);box-shadow:0 0 0 2px rgba(107,86,160,.12);
+  color:var(--zhu);font-weight:600}
+.seg2{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--paper);
+  padding:3px;border-radius:4px}
+.seg2 button{padding:7px 4px;font-size:12px;font-family:inherit;border:none;background:none;
+  color:var(--ink2);cursor:pointer;border-radius:3px;transition:.14s}
+.seg2 button:hover{color:var(--zhu)}
+.seg2 button.on{background:var(--paper2);color:var(--zhu);font-weight:600;
+  box-shadow:0 1px 3px rgba(20,16,30,.1)}
+.set-foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);
+  font-size:10.5px;color:var(--muted);line-height:1.9}
+.set-foot button{background:none;border:none;color:var(--zhu);font-family:inherit;
+  font-size:10.5px;cursor:pointer;padding:0;margin-top:5px;text-decoration:underline}
+
+/* ── 字号 / 密度 / 动画开关 ── */
+html[data-size="s"]{--fs-body:13.8px;--fs-q:19px;--fs-kc:14.5px}
+html[data-size="l"]{--fs-body:16.5px;--fs-q:23.5px;--fs-kc:17px}
+html[data-dens="compact"] .kcard{margin-bottom:3px}
+html[data-dens="compact"] .kcard-hd{padding:8px 13px 8px 14px}
+html[data-dens="compact"] .kunit{margin:15px 0 7px}
+html[data-dens="compact"] .q.single{padding:15px 17px}
+html[data-dens="compact"] .q.single .opts{gap:5px}
+
+html[data-theme="dark"] .hint{background:rgba(167,140,228,.12);color:var(--ink2)}
+html[data-theme="dark"] .q.single .ans{border-top-color:var(--line)}
+html[data-theme="dark"] .q.single .opt.ok{background:rgba(106,168,127,.14);border-color:rgba(106,168,127,.5)}
+html[data-theme="dark"] .q.single .opt.bad{background:rgba(217,122,155,.12);border-color:rgba(217,122,155,.45)}
+html[data-anim="off"] *{transition:none!important;animation:none!important}
+body.hide-src .q .src{display:none!important}
+
+@media(max-width:640px){
+  .set-panel{width:100%;max-width:100%}
+}
 
 </style>
 </head>
@@ -608,6 +724,7 @@ body.printing .mod-hd:first-child{break-before:auto}
         <span class="tb-sep"></span>
         <button class="btn" id="printBtn" title="打印或另存为 PDF">打印</button>
         <button class="btn danger" id="reset" title="清空本机作答记录">清空</button>
+        <button class="btn" id="setBtn" title="外观与阅读设置">设置</button>
       </div>
       </div>
     </div>
@@ -648,6 +765,65 @@ body.printing .mod-hd:first-child{break-before:auto}
     <div class="rbody" id="reportBody"></div>
   </div>
 </div>
+
+<!-- 设置抽屉 -->
+<div class="set-veil" id="setVeil"></div>
+<aside class="set-panel" id="setPanel" aria-hidden="true">
+  <div class="set-hd">
+    <div>
+      <div class="set-k">APPEARANCE</div>
+      <h2>外观设置</h2>
+    </div>
+    <button class="set-x" id="setClose" title="关闭">✕</button>
+  </div>
+  <div class="set-body">
+    <div class="set-sec">
+      <div class="set-lab">配色</div>
+      <div class="sw-row" id="swRow">
+        <button class="sw on" data-theme="violet" style="--c1:#6b56a0;--c2:#a184c9"><i></i><span>紫罗兰</span></button>
+        <button class="sw" data-theme="green" style="--c1:#2d6a53;--c2:#ab8a49"><i></i><span>竹青</span></button>
+        <button class="sw" data-theme="amber" style="--c1:#9a6a2f;--c2:#c39a55"><i></i><span>赭石</span></button>
+        <button class="sw" data-theme="indigo" style="--c1:#3b4d84;--c2:#96894f"><i></i><span>靛蓝</span></button>
+        <button class="sw" data-theme="dark" style="--c1:#1d1927;--c2:#a78ce4"><i></i><span>暗色</span></button>
+      </div>
+    </div>
+    <div class="set-sec">
+      <div class="set-lab">字体</div>
+      <div class="seg2" id="fontSeg" style="grid-template-columns:1fr 1fr">
+        <button data-font="hei" class="on">黑体</button>
+        <button data-font="song">宋体</button>
+        <button data-font="kai">楷体</button>
+        <button data-font="fang">仿宋</button>
+      </div>
+    </div>
+    <div class="set-sec">
+      <div class="set-lab">正文字号</div>
+      <div class="seg2" id="sizeSeg">
+        <button data-size="s">小</button>
+        <button data-size="m" class="on">标准</button>
+        <button data-size="l">大</button>
+      </div>
+    </div>
+    <div class="set-sec">
+      <div class="set-lab">信息密度</div>
+      <div class="seg2" id="densSeg">
+        <button data-dens="compact">紧凑</button>
+        <button data-dens="cozy" class="on">舒适</button>
+      </div>
+    </div>
+    <div class="set-sec">
+      <div class="set-lab">显示</div>
+      <div class="seg2" id="extraSeg" style="grid-template-columns:1fr 1fr">
+        <button data-extra="pinyin" id="xPinyin" class="on">显示题目来源</button>
+        <button data-extra="anim" id="xAnim" class="on">过渡动画</button>
+      </div>
+    </div>
+    <div class="set-foot">
+      设置保存在本机浏览器<br>
+      <button id="setReset">恢复默认</button>
+    </div>
+  </div>
+</aside>
 
 <!-- 分享进度 -->
 <div class="veil" id="shareBox">
@@ -1466,6 +1642,67 @@ if(profile && profile.name){
   pendingHash = location.hash.startsWith("#s=");
   setTimeout(()=>askName(""), 260);
 }
+
+/* ── 外观设置 ── */
+const SET_KEY = "ob_settings";
+let settings = Object.assign(
+  {theme:"violet", size:"m", dens:"cozy", anim:"on", src:"on", font:"hei"},
+  (()=>{ try{ return JSON.parse(localStorage.getItem(SET_KEY) || "{}"); }catch(e){ return {}; } })()
+);
+
+function applySettings(){
+  const h = document.documentElement;
+  if(settings.theme === "violet") h.removeAttribute("data-theme");
+  else h.dataset.theme = settings.theme;
+  h.dataset.size = settings.size;
+  h.dataset.font = settings.font;
+  h.dataset.dens = settings.dens;
+  h.dataset.anim = settings.anim;
+  document.body.classList.toggle("hide-src", settings.src === "off");
+  document.querySelectorAll(".sw").forEach(b=>b.classList.toggle("on", b.dataset.theme === settings.theme));
+  document.querySelectorAll("#sizeSeg button").forEach(b=>b.classList.toggle("on", b.dataset.size === settings.size));
+  document.querySelectorAll("#fontSeg button").forEach(b=>b.classList.toggle("on", b.dataset.font === settings.font));
+  document.querySelectorAll("#densSeg button").forEach(b=>b.classList.toggle("on", b.dataset.dens === settings.dens));
+  const xp = document.getElementById("xPinyin");
+  if(xp) xp.classList.toggle("on", settings.src === "on");
+  const xa = document.getElementById("xAnim");
+  if(xa) xa.classList.toggle("on", settings.anim === "on");
+  try{ localStorage.setItem(SET_KEY, JSON.stringify(settings)); }catch(e){}
+}
+
+const setPanel = document.getElementById("setPanel");
+const setVeil = document.getElementById("setVeil");
+function openSet(){ setPanel.classList.add("on"); setVeil.classList.add("on"); setPanel.setAttribute("aria-hidden","false"); }
+function closeSet(){ setPanel.classList.remove("on"); setVeil.classList.remove("on"); setPanel.setAttribute("aria-hidden","true"); }
+document.getElementById("setBtn").onclick = openSet;
+document.getElementById("setClose").onclick = closeSet;
+setVeil.onclick = closeSet;
+document.addEventListener("keydown", e=>{ if(e.key === "Escape" && setPanel.classList.contains("on")) closeSet(); });
+
+document.querySelectorAll(".sw").forEach(b=>{
+  b.onclick = ()=>{ settings.theme = b.dataset.theme; applySettings(); };
+});
+document.querySelectorAll("#sizeSeg button").forEach(b=>{
+  b.onclick = ()=>{ settings.size = b.dataset.size; applySettings(); };
+});
+document.querySelectorAll("#fontSeg button").forEach(b=>{
+  b.onclick = ()=>{ settings.font = b.dataset.font; applySettings(); };
+});
+document.querySelectorAll("#densSeg button").forEach(b=>{
+  b.onclick = ()=>{ settings.dens = b.dataset.dens; applySettings(); };
+});
+{
+  const xp = document.getElementById("xPinyin");
+  if(xp) xp.onclick = ()=>{ settings.src = settings.src === "on" ? "off" : "on"; applySettings(); };
+  const xa = document.getElementById("xAnim");
+  if(xa) xa.onclick = ()=>{ settings.anim = settings.anim === "on" ? "off" : "on"; applySettings(); };
+}
+document.getElementById("setReset").onclick = ()=>{
+  settings = {theme:"violet", size:"m", dens:"cozy", anim:"on", src:"on", font:"hei"};
+  applySettings();
+};
+applySettings();
+
 render();
 setSyncState();
 {
