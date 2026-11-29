@@ -21,16 +21,16 @@ html,body{color:var(--ink);
 body{display:flex;min-height:100vh}
 
 /* ── 左侧目录 ── */
-.side{width:236px;flex:0 0 236px;border-right:1px solid var(--line);
+.side{width:254px;flex:0 0 254px;border-right:1px solid var(--line);
   box-shadow:2px 0 16px rgba(107,86,160,.045);
   height:100vh;position:sticky;top:0;display:flex;flex-direction:column;
   background:linear-gradient(180deg,#f2ecfa 0%,#ece5f7 100%);
   backdrop-filter:blur(6px)}
-.side-hd{padding:26px 22px 18px;border-bottom:1px solid var(--line2)}
+.side-hd{padding:20px 22px 15px;border-bottom:1px solid var(--line2)}
 .side-hd h1{font-family:"Songti SC","SimSun",serif;font-size:19px;font-weight:600;letter-spacing:.06em}
 .side-hd .sub{font-size:11.5px;color:var(--muted);letter-spacing:.12em;margin-top:5px}
 .side-nav{overflow-y:auto;flex:1;padding:8px 0 30px}
-.nav-it{padding:9px 22px;font-size:13.5px;color:var(--ink2);cursor:pointer;
+.nav-it{padding:7px 20px;font-size:13.5px;color:var(--ink2);cursor:pointer;
   display:flex;justify-content:space-between;align-items:baseline;border-left:2px solid transparent;
   transition:.15s}
 .nav-it:hover{background:rgba(0,0,0,.025);color:var(--ink)}
@@ -40,14 +40,14 @@ body{display:flex;min-height:100vh}
 .nav-it[data-m="__wrong__"].on{border-left-color:var(--no);color:var(--no);background:rgba(163,74,108,.08)}
 .nav-it .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .nav-it.on .n{color:var(--zhu-l)}
-.side-ft{padding:14px 22px;border-top:1px solid var(--line2);font-size:11px;color:var(--muted);line-height:1.9}
-#sideToolsSlot:not(:empty){margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
-#sideToolsSlot .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;padding:0}
-#sideToolsSlot .tools .btn{width:100%;padding:5px 2px;font-size:11px;text-align:center;
+.side-ft{padding:12px 18px;border-top:1px solid var(--line2);font-size:11px;color:var(--muted);line-height:1.9}
+#sideToolsSlot:not(:empty){margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--line2)}
+#sideToolsSlot .tools{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0;padding:0}
+#sideToolsSlot .tools .btn{width:100%;padding:8px 4px;font-size:11.5px;text-align:center;
   justify-content:center;border-color:var(--line)}
-#sideToolsSlot .tools .btn.icon{padding:6px 4px}
+#sideToolsSlot .tools .btn.icon{padding:8px 4px}
 #sideToolsSlot .tools .tb-sep{display:none}
-.side-note{margin-top:7px;font-size:10px;line-height:1.7;color:var(--muted);opacity:.75}
+.side-note{display:none}
 .prog{height:3px;background:var(--line2);border-radius:2px;margin-top:7px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;
   background:linear-gradient(90deg,var(--zhu),var(--gold));transition:width .35s ease}
