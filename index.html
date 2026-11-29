@@ -366,6 +366,9 @@ body.single .wrap{flex:1;max-width:none;padding:0;display:flex;
 .wbtn:hover{background:var(--zhu-l)}
 .wbtn.ghost{background:none;color:var(--muted);border:1px solid var(--line);margin-top:8px}
 .wbtn.ghost:hover{background:rgba(107,86,160,.06);color:var(--ink2)}
+.wset{display:block;margin:12px auto 0;background:none;border:none;cursor:pointer;
+  font-family:inherit;font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+.wset:hover{color:var(--zhu)}
 .wtip{font-size:10.5px;color:var(--muted);margin-top:12px;opacity:.75}
 
 #toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
@@ -584,10 +587,10 @@ body.printing .mod-hd:first-child{break-before:auto}
 
 /* ── 设置抽屉 ── */
 .set-veil{position:fixed;inset:0;background:rgba(20,16,30,.14);
-  opacity:0;pointer-events:none;transition:.22s;z-index:90}
+  opacity:0;pointer-events:none;transition:.22s;z-index:110}
 .set-veil.on{opacity:1;pointer-events:auto}
-.set-panel{position:fixed;top:0;right:0;bottom:0;width:336px;max-width:90vw;
-  background:var(--paper2);border-left:1px solid var(--line);z-index:91;
+.set-panel{position:fixed;top:0;right:0;bottom:0;width:336px;max-width:90vw;z-index:111;
+  background:var(--paper2);border-left:1px solid var(--line);
   transform:translateX(102%);transition:transform .28s cubic-bezier(.4,0,.2,1);
   display:flex;flex-direction:column;box-shadow:-10px 0 44px rgba(20,16,30,.16)}
 .set-panel.on{transform:none}
@@ -687,6 +690,7 @@ body.hide-src .q .src{display:none!important}
       <input id="knowQ" placeholder="搜索知识点…" autocomplete="off">
     </div>
     <span class="know-stat" id="knowStat"></span>
+    <button class="btn icon" data-set title="外观设置">⚙</button>
   </div>
   <div class="know-wrap">
     <aside class="know-side" id="knowSide"></aside>
@@ -736,7 +740,7 @@ body.hide-src .q .src{display:none!important}
         <span class="tb-sep"></span>
         <button class="btn" id="printBtn" title="打印或另存为 PDF">打印</button>
         <button class="btn danger" id="reset" title="清空本机作答记录">清空</button>
-        <button class="btn" id="setBtn" title="外观与阅读设置">设置</button>
+        <button class="btn" id="setBtn" data-set title="外观与阅读设置">设置</button>
       </div>
       </div>
     </div>
@@ -754,10 +758,11 @@ body.hide-src .q .src{display:none!important}
   <div class="wcard">
     <div class="wk">组织行为学</div>
     <h2>开始你的练习</h2>
-    <p>810 道题 · 11 个模块。答题记录只保存在这台设备上，换人使用时可以随时切换。</p>
+    <p id="welcomeDesc">810 道题 · 12 个模块。答题记录只保存在这台设备上，换人使用时可以随时切换。</p>
     <input id="nameInput" placeholder="输入名字或学号" maxlength="16" autocomplete="off">
     <button class="wbtn" id="startBtn">开始练习</button>
     <div class="wtip">建议填写真实身份，方便对照自己的报告</div>
+    <button class="wset" data-set>⚙ 外观设置</button>
   </div>
 </div>
 
@@ -1686,7 +1691,7 @@ const setPanel = document.getElementById("setPanel");
 const setVeil = document.getElementById("setVeil");
 function openSet(){ setPanel.classList.add("on"); setVeil.classList.add("on"); setPanel.setAttribute("aria-hidden","false"); }
 function closeSet(){ setPanel.classList.remove("on"); setVeil.classList.remove("on"); setPanel.setAttribute("aria-hidden","true"); }
-document.getElementById("setBtn").onclick = openSet;
+document.querySelectorAll("[data-set]").forEach(b=>{ b.onclick = openSet; });
 document.getElementById("setClose").onclick = closeSet;
 setVeil.onclick = closeSet;
 document.addEventListener("keydown", e=>{ if(e.key === "Escape" && setPanel.classList.contains("on")) closeSet(); });
@@ -1721,6 +1726,8 @@ setSyncState();
   const kTotal = KNOWLEDGE.reduce((s, m)=>s + m.units.reduce((a, u)=>a + u.kps.length, 0), 0);
   const kd = document.getElementById("knowDesc");
   if(kd) kd.textContent = `${KNOWLEDGE.length} 个模块 · ${kTotal} 个知识点 · 重点与讲义`;
+  const wd = document.getElementById("welcomeDesc");
+  if(wd) wd.textContent = `${DATA.length} 道题 · ${KNOWLEDGE.length} 个模块。答题记录只保存在这台设备上，换人使用时可以随时切换。`;
 }
 setView("home");
 if(importedCount) setTimeout(()=>toast(`已从链接导入 ${importedCount} 道题的记录`), 800);
